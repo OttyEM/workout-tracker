@@ -2034,12 +2034,7 @@ const rows = loadAll();
     if (!target || target === date) return;
     if (picker._mode === 'copy') {
       const all    = loadAll();
-      // Copy only the movements (and superset pairing / unit); sets, reps, weight etc. start empty
-      const copies = all.filter(r => r.date === date).map(r => ({
-        ...r, id: uid(), date: target,
-        sets: '', reps: '', weight: '', tempo: '', comment: '', variablesets: false,
-        sets2: '', reps2: '', weight2: '', tempo2: '', comment2: '',
-      }));
+      const copies = all.filter(r => r.date === date).map(r => ({ ...r, id: uid(), date: target }));
       saveAll(all.concat(copies));
       selectedCalDate = target;
       calYear  = +target.slice(0, 4);      // jump the calendar to the new day's month
